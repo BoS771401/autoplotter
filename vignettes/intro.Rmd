@@ -1,0 +1,74 @@
+---
+title: "Introductie tot autoplotter"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Introductie tot autoplotter}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+Het autoplotter package biedt eenvoudige functies om snel een dataset te verkennen:
+
+- data inladen (load_data())
+
+- kolomtypes detecteren (detect_types())
+
+- automatisch geschikte plots genereren (auto_plot())
+
+- een dataset samenvatten (summarize_data())
+
+Dit vignette laat zien hoe je met het package werkt.
+
+```{r installeren, eval=FALSE}
+# install.packages("devtools")
+devtools::install_github("BoS771401/autoplotter")
+```
+
+Voorbeelddata
+In dit vignette wordt de ingebouwde dataset mtcars gebruikt.
+```{r voorbeelddata}
+library(autoplotter)
+df <- mtcars
+head(df)
+```
+Kolomtypes detecteren
+```{r detect_types functie}
+detect_types(df)
+```
+Automatisch plotten
+Histogram of barplot (1 variabele)
+```{r auto_plot functie}
+auto_plot(df, "mpg")
+```
+Scatterplot of boxplot (2 variabelen)
+```{r autoplot functie}
+auto_plot(df, "mpg", "hp")
+```
+dataset samenvatten
+```{r summarize_data functie}
+summarize_data(df)
+```
+voorbeeld totale workflow met eigen data die gebruikt kan worden:
+```{r 4 functies, eval=FALSE}
+df <- load_data("data/patients.csv")
+
+detect_types(df)
+auto_plot(df, "age")
+auto_plot(df, "age", "bmi")
+summarize_data(df)
+```
+
+Hoe het vignette te openen
+```{r vignette, eval=FALSE}
+browseVignettes("autoplotter")
+vignette("intro", package = "autoplotter")
+```
+
