@@ -1,0 +1,98 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+autoplotter
+<!-- badges: start -->
+<!-- badges: end -->
+
+autoplotter is a lightweight R package designed to simplify exploratory data analysis (EDA).
+It provides helper functions to:
+
+load data from common file formats
+
+detect column types
+
+automatically generate appropriate plots
+
+summarize datasets
+
+The goal is to make EDA faster, cleaner, and more intuitive.
+
+Installation
+You can install the development version of autoplotter from GitHub with:
+```{r, eval=FALSE}
+# install.packages("devtools")
+devtools::install_github("YOUR_GITHUB_USERNAME/autoplotter")
+```
+
+Replace YOUR_GITHUB_USERNAME with your actual GitHub username.
+
+Usage
+Load data
+load_data() automatically detects the file type (CSV, Excel, RDS) and loads it accordingly.
+
+```{r, eval=FALSE}
+library(autoplotter)
+
+df <- load_data("data/example.csv")
+```
+
+Detect column types
+detect_types() classifies each column as numeric, categorical, or other.
+```{r, eval=FALSE}
+detect_types(df)
+```
+
+Automatically generate plots
+auto_plot() chooses the appropriate plot based on the column types:
+
+numeric → histogram
+
+categorical → bar plot
+
+numeric + numeric → scatterplot
+
+categorical + numeric → boxplot
+
+```{r, eval=FALSE}
+auto_plot(df, "age")
+auto_plot(df, "age", "bmi")
+```
+
+Summarize a dataset
+summarize_data() gives a quick overview of each column:
+
+type
+
+number of missing values
+
+number of unique values
+
+min/mean/max for numeric columns
+```{r, eval=FALSE}
+summarize_data(df)
+```
+Below is a fully reproducible example using the built-in mtcars dataset:
+```{r}
+library(autoplotter)
+
+df <- mtcars
+
+detect_types(df)
+
+auto_plot(df, "mpg", "hp")
+
+summarize_data(df)
+```
+
